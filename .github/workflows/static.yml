@@ -4,6 +4,10 @@ name: Deploy static content to Pages
 on:
   push:
     branches: ["main"]
+    # Only redeploy when the published content changes, not e.g. for Dependabot updates to the
+    # workflows. To check a change to this workflow, run it by hand (workflow_dispatch).
+    paths:
+      - "archive/**"
 
   workflow_dispatch:
 
